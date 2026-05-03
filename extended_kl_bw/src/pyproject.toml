@@ -1,0 +1,11 @@
+[project]
+name = "kl-bw-experiment"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "llvmlite==0.47.0",
+    "loguru==0.7.3",
+    "numba==0.65.1",
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+]

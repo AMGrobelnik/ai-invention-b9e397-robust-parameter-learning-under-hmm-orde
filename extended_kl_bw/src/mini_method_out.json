@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "method_name": "KL-BW",
+    "description": "Extended KL-constrained Baum-Welch with bias-variance characterization. 315 configs: 5 seeds × 3 k_true × 3 d × 7 T.",
+    "parameters": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "k_trues": [
+        1,
+        2,
+        3
+      ],
+      "ds": [
+        4,
+        8,
+        16
+      ],
+      "Ts": [
+        50,
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        5000
+      ],
+      "d_obs": 10,
+      "n_restarts": 3,
+      "bw_iter": 50,
+      "extra_iter": 30,
+      "epsilon": 0.01
+    },
+    "n_examples": 315,
+    "skipped_configs": []
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_hmm",
+      "examples": [
+        {
+          "input": "seed=0, k_true=1, d=4, T=50",
+          "output": "{\"viterbi_acc_bw\": 0.88, \"viterbi_acc_bw_warm\": 0.88, \"viterbi_acc_kl_bw\": 0.88, \"constraint_activation_rate\": 0.0, \"gains_pp\": {\"BW_vs_BW_warm\": 0.0, \"BW_warm_vs_KL_BW\": 0.0, \"BW_vs_KL_BW\": 0.0}}",
+          "predict_bw": "0.88",
+          "predict_bw_warm": "0.88",
+          "predict_kl_bw": "0.88",
+          "metadata_seed": 0,
+          "metadata_k_true": 1,
+          "metadata_d": 4,
+          "metadata_T": 50,
+          "metadata_spectral_gap": 0.6690722277028278,
+          "metadata_constraint_activation_rate": 0.0
+        },
+        {
+          "input": "seed=0, k_true=1, d=4, T=100",
+          "output": "{\"viterbi_acc_bw\": 0.87, \"viterbi_acc_bw_warm\": 0.87, \"viterbi_acc_kl_bw\": 0.87, \"constraint_activation_rate\": 0.0, \"gains_pp\": {\"BW_vs_BW_warm\": 0.0, \"BW_warm_vs_KL_BW\": 0.0, \"BW_vs_KL_BW\": 0.0}}",
+          "predict_bw": "0.87",
+          "predict_bw_warm": "0.87",
+          "predict_kl_bw": "0.87",
+          "metadata_seed": 0,
+          "metadata_k_true": 1,
+          "metadata_d": 4,
+          "metadata_T": 100,
+          "metadata_spectral_gap": 0.6690722277028278,
+          "metadata_constraint_activation_rate": 0.0
+        },
+        {
+          "input": "seed=0, k_true=1, d=4, T=250",
+          "output": "{\"viterbi_acc_bw\": 0.984, \"viterbi_acc_bw_warm\": 0.984, \"viterbi_acc_kl_bw\": 0.984, \"constraint_activation_rate\": 0.0, \"gains_pp\": {\"BW_vs_BW_warm\": 0.0, \"BW_warm_vs_KL_BW\": 0.0, \"BW_vs_KL_BW\": 0.0}}",
+          "predict_bw": "0.984",
+          "predict_bw_warm": "0.984",
+          "predict_kl_bw": "0.984",
+          "metadata_seed": 0,
+          "metadata_k_true": 1,
+          "metadata_d": 4,
+          "metadata_T": 250,
+          "metadata_spectral_gap": 0.6690722277028278,
+          "metadata_constraint_activation_rate": 0.0
+        }
+      ]
+    }
+  ]
+}

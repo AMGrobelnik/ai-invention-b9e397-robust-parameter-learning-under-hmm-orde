@@ -1,0 +1,596 @@
+{
+  "metadata": {
+    "evaluation_name": "Corrected Statistical Analysis: KL-Constrained Baum-Welch",
+    "description": "Post-hoc evaluation addressing five critiques: (1) absolute pp gains with bootstrap CIs replacing mislabeled relative % gains; (2) bias-variance decomposition with DoF awareness (DoF=0 caveat + 2-param alternative); (3) partial ablation table noting BW-warm is missing; (4) seed-4 outlier impact on k_true=3 gains; (5) epsilon sensitivity as proxy for constraint activation. Plus discussion sections on KL direction and proximal EM.",
+    "n_examples": 45,
+    "n_bootstrap": 10000,
+    "table1_absolute_pp_gains": {
+      "k_true_1": {
+        "n": 15,
+        "mean_bw_acc": 0.8014706666666667,
+        "mean_kl_acc_eps001": 0.823936,
+        "pp_gain": 2.2465333333333315,
+        "ci_95_lo": -0.37406833333333483,
+        "ci_95_hi": 7.165031666666664,
+        "cohens_d": 0.2414345219818363,
+        "paired_t_pvalue": 0.3656007148947035,
+        "significant_alpha05": false,
+        "note": "pp_gain = 100*(mean_kl - mean_bw). Previous output reported relative % gains mislabeled as absolute pp — this corrects that."
+      },
+      "k_true_2": {
+        "n": 15,
+        "mean_bw_acc": 0.7691133333333333,
+        "mean_kl_acc_eps001": 0.766036,
+        "pp_gain": -0.3077333333333332,
+        "ci_95_lo": -0.7952616666666653,
+        "ci_95_hi": -0.0025333333333336463,
+        "cohens_d": -0.3615176174324648,
+        "paired_t_pvalue": 0.18323807953438867,
+        "significant_alpha05": false,
+        "note": "pp_gain = 100*(mean_kl - mean_bw). Previous output reported relative % gains mislabeled as absolute pp — this corrects that."
+      },
+      "k_true_3": {
+        "n": 15,
+        "mean_bw_acc": 0.7650933333333333,
+        "mean_kl_acc_eps001": 0.7795733333333332,
+        "pp_gain": 1.4479999999999988,
+        "ci_95_lo": -0.39008000000000154,
+        "ci_95_hi": 4.859066666666665,
+        "cohens_d": 0.22799548909281303,
+        "paired_t_pvalue": 0.3921346747151053,
+        "significant_alpha05": false,
+        "note": "pp_gain = 100*(mean_kl - mean_bw). Previous output reported relative % gains mislabeled as absolute pp — this corrects that."
+      }
+    },
+    "table2_ablation_grid": {
+      "k1_T100": {
+        "k_true": 1,
+        "T": 100,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.82684,
+        "mean_kl_acc_eps001": 0.8223600000000001,
+        "delta_pp": -0.4480000000000017
+      },
+      "k1_T500": {
+        "k_true": 1,
+        "T": 500,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.847128,
+        "mean_kl_acc_eps001": 0.84536,
+        "delta_pp": -0.17680000000000362
+      },
+      "k1_T2000": {
+        "k_true": 1,
+        "T": 2000,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.730444,
+        "mean_kl_acc_eps001": 0.8040879999999999,
+        "delta_pp": 7.364400000000002
+      },
+      "k2_T100": {
+        "k_true": 2,
+        "T": 100,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.7274799999999999,
+        "mean_kl_acc_eps001": 0.72748,
+        "delta_pp": 2.220446049250313e-15
+      },
+      "k2_T500": {
+        "k_true": 2,
+        "T": 500,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.7172639999999999,
+        "mean_kl_acc_eps001": 0.708032,
+        "delta_pp": -0.9231999999999996
+      },
+      "k2_T2000": {
+        "k_true": 2,
+        "T": 2000,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.8625959999999999,
+        "mean_kl_acc_eps001": 0.8625959999999999,
+        "delta_pp": -2.220446049250313e-15
+      },
+      "k3_T100": {
+        "k_true": 3,
+        "T": 100,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.8268000000000001,
+        "mean_kl_acc_eps001": 0.8268000000000001,
+        "delta_pp": 0.0
+      },
+      "k3_T500": {
+        "k_true": 3,
+        "T": 500,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.7838320000000001,
+        "mean_kl_acc_eps001": 0.7799440000000001,
+        "delta_pp": -0.38880000000000026
+      },
+      "k3_T2000": {
+        "k_true": 3,
+        "T": 2000,
+        "n_seeds": 5,
+        "mean_bw_acc": 0.6846479999999999,
+        "mean_kl_acc_eps001": 0.731976,
+        "delta_pp": 4.732799999999997
+      },
+      "_footnote": "BW-warm (BW initialized from KL solution) is MISSING from this ablation. Cannot decompose gains into (1) KL constraint effect vs (2) extra iteration benefit. Readers should not over-interpret delta_pp as purely attributable to KL regularization."
+    },
+    "table3_bias_variance": {
+      "k1_standard_bw": {
+        "k_true": 1,
+        "method": "standard_bw",
+        "mean_errors_by_T": {
+          "100": 0.17315999999999998,
+          "500": 0.15287199999999995,
+          "2000": 0.269556
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": 3.2834990622393794,
+          "coeff": -3.2800844290755755,
+          "alpha": 0.01,
+          "r2": 0.550999535447917,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.2506677523158663,
+          "coeff": -0.9361584140312842,
+          "alpha_fixed": 0.5,
+          "r2": 0.3601787326934366,
+          "dof": 1,
+          "ci_bias_95": [
+            -0.7726956369406068,
+            1.2740311415723393
+          ],
+          "ci_coeff_95": [
+            -16.790035868866074,
+            14.917719040803506
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      },
+      "k1_kl_eps_0_01": {
+        "k_true": 1,
+        "method": "kl_eps_0.01",
+        "mean_errors_by_T": {
+          "100": 0.17764,
+          "500": 0.15464,
+          "2000": 0.195912
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": 0.7259897736575602,
+          "coeff": -0.5847068612764461,
+          "alpha": 0.01,
+          "r2": 0.15909941145025686,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.1822826947488316,
+          "coeff": -0.111658226831949,
+          "alpha_fixed": 0.5,
+          "r2": 0.046559878094081464,
+          "dof": 1,
+          "ci_bias_95": [
+            -0.23213830052257137,
+            0.5967036900202346
+          ],
+          "ci_coeff_95": [
+            -6.531840678851333,
+            6.308524225187435
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      },
+      "k2_standard_bw": {
+        "k_true": 2,
+        "method": "standard_bw",
+        "mean_errors_by_T": {
+          "100": 0.27252,
+          "500": 0.282736,
+          "2000": 0.137404
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": -4.126380227838977,
+          "coeff": 4.63285041667575,
+          "alpha": 0.01,
+          "r2": 0.6492120210916906,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.15431977151456006,
+          "coeff": 1.3747778419769325,
+          "alpha_fixed": 0.5,
+          "r2": 0.4587681212267113,
+          "dof": 1,
+          "ci_bias_95": [
+            -1.0704030769499615,
+            1.3790426199790817
+          ],
+          "ci_coeff_95": [
+            -17.598546941314275,
+            20.34810262526814
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      },
+      "k2_kl_eps_0_01": {
+        "k_true": 2,
+        "method": "kl_eps_0.01",
+        "mean_errors_by_T": {
+          "100": 0.27252,
+          "500": 0.291968,
+          "2000": 0.13740400000000003
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": -4.106513335963756,
+          "coeff": 4.61499897099436,
+          "alpha": 0.01,
+          "r2": 0.5981267616025006,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.15916317889350293,
+          "coeff": 1.3430675387137374,
+          "alpha_fixed": 0.5,
+          "r2": 0.40652186589253814,
+          "dof": 1,
+          "ci_bias_95": [
+            -1.1718074957045845,
+            1.4901338534915902
+          ],
+          "ci_coeff_95": [
+            -19.276241489321635,
+            21.962376566749107
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      },
+      "k3_standard_bw": {
+        "k_true": 3,
+        "method": "standard_bw",
+        "mean_errors_by_T": {
+          "100": 0.1732,
+          "500": 0.21616799999999997,
+          "2000": 0.315352
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": 4.916762198569902,
+          "coeff": -4.9779682716117994,
+          "alpha": 0.01,
+          "r2": 0.927956302084801,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.3257365130898108,
+          "coeff": -1.6308727160039584,
+          "alpha_fixed": 0.5,
+          "r2": 0.7992848837298834,
+          "dof": 1,
+          "ci_bias_95": [
+            -0.3445639756973363,
+            0.9960370018769579
+          ],
+          "ci_coeff_95": [
+            -12.015123236113206,
+            8.75337780410529
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      },
+      "k3_kl_eps_0_01": {
+        "k_true": 3,
+        "method": "kl_eps_0.01",
+        "mean_errors_by_T": {
+          "100": 0.1732,
+          "500": 0.22005599999999997,
+          "2000": 0.26802400000000004
+        },
+        "fit_3param": {
+          "fit_type": "3param_dof0",
+          "bias": 3.3765956937232615,
+          "coeff": -3.355786860459737,
+          "alpha": 0.01,
+          "r2": 0.9970826588310686,
+          "dof": 0,
+          "caveat": "DoF=0: 3 params fit to 3 points — exact interpolation, no generalization guarantee"
+        },
+        "fit_2param_alpha05": {
+          "fit_type": "2param_alpha_fixed_0.5",
+          "bias": 0.28449612704390814,
+          "coeff": -1.1503832602728605,
+          "alpha_fixed": 0.5,
+          "r2": 0.9402984487187768,
+          "dof": 1,
+          "ci_bias_95": [
+            0.04675039481238724,
+            0.522241859275429
+          ],
+          "ci_coeff_95": [
+            -4.8335243065311335,
+            2.532757785985412
+          ],
+          "note": "alpha=0.5 fixed from theory (variance ~ T^(-1/2)); DoF=1 enables meaningful CIs"
+        }
+      }
+    },
+    "outlier_analysis_k3_seed4": {
+      "aggregate_n15": {
+        "mean_pp_gain": 1.4479999999999988,
+        "std_pp_gain": 6.351002845445523,
+        "ci_95_lo": -0.40255333333333526,
+        "ci_95_hi": 4.826693333333331
+      },
+      "excluding_seed4_n12": {
+        "mean_pp_gain": -0.21250000000000158,
+        "std_pp_gain": 0.5759975536564206,
+        "ci_95_lo": -0.5773333333333371,
+        "ci_95_hi": 0.030666666666664028
+      },
+      "seed4_pp_gains_by_T": {
+        "100": 0.0,
+        "500": -0.06,
+        "2000": 24.33
+      },
+      "pp_gains_per_seed": {
+        "0": {
+          "pp_gains_by_T": {
+            "100": 0.0,
+            "500": -0.048,
+            "2000": 0.0
+          },
+          "mean_pp_gain": -0.016000000000001197
+        },
+        "1": {
+          "pp_gains_by_T": {
+            "100": 0.0,
+            "500": 0.0,
+            "2000": 0.016
+          },
+          "mean_pp_gain": 0.005333333333331265
+        },
+        "2": {
+          "pp_gains_by_T": {
+            "100": 0.0,
+            "500": 0.0,
+            "2000": -0.882
+          },
+          "mean_pp_gain": -0.293999999999998
+        },
+        "3": {
+          "pp_gains_by_T": {
+            "100": 0.0,
+            "500": -1.836,
+            "2000": 0.2
+          },
+          "mean_pp_gain": -0.5453333333333384
+        },
+        "4": {
+          "pp_gains_by_T": {
+            "100": 0.0,
+            "500": -0.06,
+            "2000": 24.33
+          },
+          "mean_pp_gain": 8.090000000000002
+        }
+      },
+      "interpretation": "If seed 4 drives gains, excluding it should substantially reduce mean_pp_gain. Compare aggregate vs excluding_seed4 to assess robustness."
+    },
+    "epsilon_sensitivity": {
+      "k1_T100": {
+        "k_true": 1,
+        "T": 100,
+        "mean_bw_acc": 0.82684,
+        "accuracy_by_eps": {
+          "0.01": 0.8223600000000001,
+          "0.05": 0.8223600000000001,
+          "0.1": 0.8223600000000001,
+          "0.5": 0.8223600000000001
+        },
+        "max_spread_pp": 0.0
+      },
+      "k1_T500": {
+        "k_true": 1,
+        "T": 500,
+        "mean_bw_acc": 0.847128,
+        "accuracy_by_eps": {
+          "0.01": 0.84536,
+          "0.05": 0.84536,
+          "0.1": 0.84536,
+          "0.5": 0.84536
+        },
+        "max_spread_pp": 0.0
+      },
+      "k1_T2000": {
+        "k_true": 1,
+        "T": 2000,
+        "mean_bw_acc": 0.730444,
+        "accuracy_by_eps": {
+          "0.01": 0.8040879999999999,
+          "0.05": 0.8040879999999999,
+          "0.1": 0.8040879999999999,
+          "0.5": 0.8040879999999999
+        },
+        "max_spread_pp": 0.0
+      },
+      "k2_T100": {
+        "k_true": 2,
+        "T": 100,
+        "mean_bw_acc": 0.7274799999999999,
+        "accuracy_by_eps": {
+          "0.01": 0.72748,
+          "0.05": 0.72748,
+          "0.1": 0.72748,
+          "0.5": 0.72748
+        },
+        "max_spread_pp": 0.0
+      },
+      "k2_T500": {
+        "k_true": 2,
+        "T": 500,
+        "mean_bw_acc": 0.7172639999999999,
+        "accuracy_by_eps": {
+          "0.01": 0.708032,
+          "0.05": 0.708032,
+          "0.1": 0.708032,
+          "0.5": 0.708032
+        },
+        "max_spread_pp": 0.0
+      },
+      "k2_T2000": {
+        "k_true": 2,
+        "T": 2000,
+        "mean_bw_acc": 0.8625959999999999,
+        "accuracy_by_eps": {
+          "0.01": 0.8625959999999999,
+          "0.05": 0.8625959999999999,
+          "0.1": 0.8625959999999999,
+          "0.5": 0.8625959999999999
+        },
+        "max_spread_pp": 0.0
+      },
+      "k3_T100": {
+        "k_true": 3,
+        "T": 100,
+        "mean_bw_acc": 0.8268000000000001,
+        "accuracy_by_eps": {
+          "0.01": 0.8268000000000001,
+          "0.05": 0.8268000000000001,
+          "0.1": 0.8268000000000001,
+          "0.5": 0.8268000000000001
+        },
+        "max_spread_pp": 0.0
+      },
+      "k3_T500": {
+        "k_true": 3,
+        "T": 500,
+        "mean_bw_acc": 0.7838320000000001,
+        "accuracy_by_eps": {
+          "0.01": 0.7799440000000001,
+          "0.05": 0.7799440000000001,
+          "0.1": 0.7799440000000001,
+          "0.5": 0.7799440000000001
+        },
+        "max_spread_pp": 0.0
+      },
+      "k3_T2000": {
+        "k_true": 3,
+        "T": 2000,
+        "mean_bw_acc": 0.6846479999999999,
+        "accuracy_by_eps": {
+          "0.01": 0.731976,
+          "0.05": 0.731976,
+          "0.1": 0.731976,
+          "0.5": 0.731976
+        },
+        "max_spread_pp": 0.0
+      }
+    },
+    "discussion": {
+      "kl_direction": {
+        "title": "KL Divergence Direction: Reverse vs Forward I-Projection",
+        "summary": "The KL constraint used here is KL(A_new[i,:] ∥ A_old[i,:]) — the reverse KL (also called I-projection or moment-projection in Csiszár 1975). This choice has important implications: reverse KL is mode-seeking and produces zero-forcing behavior, concentrating mass where the reference is high. Forward KL (KL(A_old ∥ A_new)) is mean-seeking and would produce mass-covering behavior. The reverse KL trust region is the natural proximal choice in EM, as it penalizes the updated distribution for deviating from the previous iterate — analogous to the Bregman proximal operator with KL divergence (Csiszár 1975, Information Geometry). A clarifying discussion in the paper should explicitly state this direction and justify it relative to alternatives.",
+        "reference": "Csiszár, I. (1975). I-divergence geometry of probability distributions. Ann. Probab."
+      },
+      "proximal_em_connection": {
+        "title": "Connection to Proximal EM (Cappé & Moulines 2009)",
+        "summary": "The KL-constrained Baum-Welch update is structurally equivalent to a proximal EM step where the M-step optimization is regularized by a KL-ball trust region. Cappé & Moulines (2009) study online EM with forgetting factors for HMMs; their analysis connects to proximal formulations where each M-step is constrained to avoid large parameter jumps. The Lagrangian dual of the KL constraint — the binary search for λ in this experiment — implements the proximal EM M-step exactly for transition matrices with row-wise Dirichlet structure. This positions KL-BW as an instance of proximal EM with KL geometry, supporting convergence guarantees analogous to those in proximal gradient descent (guaranteed decrease of the Q-function at each step). The paper should cite Cappé & Moulines (2009) and explicitly identify this proximal EM structure to strengthen the theoretical contribution.",
+        "reference": "Cappé, O., & Moulines, E. (2009). Online EM algorithm for latent data models. JRSS-B."
+      }
+    }
+  },
+  "metrics_agg": {
+    "overall_mean_pp_gain": 1.1289,
+    "overall_mean_bw_acc": 0.7786,
+    "overall_mean_kl_acc_eps001": 0.7898,
+    "k1_mean_pp_gain": 2.2465,
+    "k2_mean_pp_gain": -0.3077,
+    "k3_mean_pp_gain": 1.448,
+    "k3_mean_pp_gain_excl_seed4": -0.2125,
+    "frac_examples_kl_beats_bw": 0.1778,
+    "eps_flat_fraction": 1.0,
+    "n_total_examples": 45.0
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_hmm_misspecification",
+      "examples": [
+        {
+          "input": "k_true=1, T=100, seed=0, d=4, obs_dim=3, k_fit=1 (fit first-order HMM to k=1-order data)",
+          "output": "Std-BW acc=0.7058 | KL-BW best acc=0.7050 (ε=0.01) | BW err=0.7777 | KL err=0.7692",
+          "predict_standard_bw": "{\"accuracy\": 0.7058, \"param_error\": 0.7776545942363933, \"test_ll\": -5196.734168097305}",
+          "predict_kl_best": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395, \"test_ll\": -5203.260660988019, \"epsilon\": 0.01}",
+          "predict_kl_eps_0_01": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395, \"test_ll\": -5203.260660988019}",
+          "predict_kl_eps_0_05": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395, \"test_ll\": -5203.260660988019}",
+          "predict_kl_eps_0_1": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395, \"test_ll\": -5203.260660988019}",
+          "predict_kl_eps_0_5": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395, \"test_ll\": -5203.260660988019}",
+          "metadata_k_true": 1,
+          "metadata_T": 100,
+          "metadata_seed": 0,
+          "metadata_elapsed_s": "5.27",
+          "eval_pp_gain_eps001": -0.08,
+          "eval_bw_accuracy": 0.7058,
+          "eval_kl_accuracy_eps001": 0.705,
+          "eval_param_error_improvement": 0.0085,
+          "eval_eps_sensitivity_spread_pp": 0.0,
+          "eval_kl_beats_bw": 0.0
+        },
+        {
+          "input": "k_true=1, T=100, seed=1, d=4, obs_dim=3, k_fit=1 (fit first-order HMM to k=1-order data)",
+          "output": "Std-BW acc=0.7880 | KL-BW best acc=0.7698 (ε=0.01) | BW err=0.4888 | KL err=0.5145",
+          "predict_standard_bw": "{\"accuracy\": 0.788, \"param_error\": 0.4888091178826927, \"test_ll\": -5120.891482375767}",
+          "predict_kl_best": "{\"accuracy\": 0.7698, \"param_error\": 0.5144535244625511, \"test_ll\": -5171.126496472995, \"epsilon\": 0.01}",
+          "predict_kl_eps_0_01": "{\"accuracy\": 0.7698, \"param_error\": 0.5144535244625511, \"test_ll\": -5171.126496472995}",
+          "predict_kl_eps_0_05": "{\"accuracy\": 0.7698, \"param_error\": 0.5144535244625511, \"test_ll\": -5171.126496472995}",
+          "predict_kl_eps_0_1": "{\"accuracy\": 0.7698, \"param_error\": 0.5144535244625511, \"test_ll\": -5171.126496472995}",
+          "predict_kl_eps_0_5": "{\"accuracy\": 0.7698, \"param_error\": 0.5144535244625511, \"test_ll\": -5171.126496472995}",
+          "metadata_k_true": 1,
+          "metadata_T": 100,
+          "metadata_seed": 1,
+          "metadata_elapsed_s": "8.0",
+          "eval_pp_gain_eps001": -1.82,
+          "eval_bw_accuracy": 0.788,
+          "eval_kl_accuracy_eps001": 0.7698,
+          "eval_param_error_improvement": -0.0256,
+          "eval_eps_sensitivity_spread_pp": 0.0,
+          "eval_kl_beats_bw": 0.0
+        },
+        {
+          "input": "k_true=1, T=100, seed=2, d=4, obs_dim=3, k_fit=1 (fit first-order HMM to k=1-order data)",
+          "output": "Std-BW acc=0.8090 | KL-BW best acc=0.8056 (ε=0.01) | BW err=0.8410 | KL err=0.8357",
+          "predict_standard_bw": "{\"accuracy\": 0.809, \"param_error\": 0.8410206185758324, \"test_ll\": -5130.2066597504545}",
+          "predict_kl_best": "{\"accuracy\": 0.8056, \"param_error\": 0.8356986796165666, \"test_ll\": -5215.071237764744, \"epsilon\": 0.01}",
+          "predict_kl_eps_0_01": "{\"accuracy\": 0.8056, \"param_error\": 0.8356986796165666, \"test_ll\": -5215.071237764744}",
+          "predict_kl_eps_0_05": "{\"accuracy\": 0.8056, \"param_error\": 0.8356986796165666, \"test_ll\": -5215.071237764744}",
+          "predict_kl_eps_0_1": "{\"accuracy\": 0.8056, \"param_error\": 0.8356986796165666, \"test_ll\": -5215.071237764744}",
+          "predict_kl_eps_0_5": "{\"accuracy\": 0.8056, \"param_error\": 0.8356986796165666, \"test_ll\": -5215.071237764744}",
+          "metadata_k_true": 1,
+          "metadata_T": 100,
+          "metadata_seed": 2,
+          "metadata_elapsed_s": "9.18",
+          "eval_pp_gain_eps001": -0.34,
+          "eval_bw_accuracy": 0.809,
+          "eval_kl_accuracy_eps001": 0.8056,
+          "eval_param_error_improvement": 0.0053,
+          "eval_eps_sensitivity_spread_pp": 0.0,
+          "eval_kl_beats_bw": 0.0
+        }
+      ]
+    }
+  ]
+}
