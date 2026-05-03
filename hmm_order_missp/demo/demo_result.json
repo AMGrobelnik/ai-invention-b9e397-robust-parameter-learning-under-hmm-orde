@@ -1,0 +1,13 @@
+{
+  "id": "gen_art_experiment_1",
+  "type": "code",
+  "title": "Extended KL-BW with Bias-Variance Characterization",
+  "summary": "This experiment implements and evaluates KL-Constrained Baum-Welch (KL-BW) against standard Baum-Welch (BW) and a warm-restart ablation (BW-warm) for learning misspecified Hidden Markov Models across 315 configurations (5 seeds \u00d7 3 k_true \u00d7 3 d \u00d7 7 sequence lengths T). The core hypothesis is that constraining each M-step parameter update to remain within an epsilon-KL ball of the previous iterate prevents catastrophic jumps to bad local optima, particularly under order misspecification. Three methods are compared: (1) BW: 5-restart standard Baum-Welch selecting best by log-likelihood; (2) BW-warm: same restarts followed by 80 extra unconstrained iterations to disentangle extra iterations from the constraint effect; (3) KL-BW: same restarts followed by 80 KL-constrained iterations (epsilon=0.01) tracking constraint activation rate. Evaluation uses Viterbi decoding accuracy against ground-truth hidden states from k-th order HMMs with Dirichlet transition matrices and diagonal Gaussian emissions. Phase 3 fits power-law bias-variance curves across seeds. Phase 4 applies IQR outlier detection at T=2000. Phase 5 aggregates constraint activation rates by T. Full results (315 examples) are in full_method_out.json following the exp_gen_sol_out schema with predict_bw, predict_bw_warm, and predict_kl_bw accuracy fields plus per-example metadata. Summary: BW vs BW-warm mean gain = +0.03 pp; BW-warm vs KL-BW = -0.36 pp; BW vs KL-BW = -0.32 pp across 315 configs.",
+  "original_path": "/home/adrian/projects/ai-inventor/aii_data/users/admin/runs/run_anDiSbGaeE4M/3_invention_loop/iter_2/gen_art/gen_art_experiment_1",
+  "demo_path": "/home/adrian/projects/ai-inventor/aii_data/users/admin/runs/run_anDiSbGaeE4M/4_gen_paper_repo/gen_art_experiment_1",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/home/adrian/projects/ai-inventor/aii_data/users/admin/runs/run_anDiSbGaeE4M/4_gen_paper_repo/gen_art_experiment_1/method_code_demo.ipynb"
+}

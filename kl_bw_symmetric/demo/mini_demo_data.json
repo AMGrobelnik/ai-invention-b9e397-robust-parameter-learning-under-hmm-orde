@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "evaluation_name": "Corrected Statistical Analysis: KL-Constrained Baum-Welch",
+    "n_examples": 10
+  },
+  "metrics_agg": {
+    "n_total_examples": 10.0,
+    "overall_mean_pp_gain": 0.497,
+    "overall_mean_bw_acc": 0.7811,
+    "overall_mean_kl_acc": 0.7866
+  },
+  "datasets": [
+    {
+      "dataset": "synthetic_hmm_misspecification",
+      "examples": [
+        {
+          "metadata_k_true": 1,
+          "metadata_T": 100,
+          "metadata_seed": 0,
+          "predict_standard_bw": "{\"accuracy\": 0.7058, \"param_error\": 0.7776545942363933}",
+          "predict_kl_best": "{\"accuracy\": 0.705, \"param_error\": 0.7691662561805395}"
+        },
+        {
+          "metadata_k_true": 1,
+          "metadata_T": 500,
+          "metadata_seed": 1,
+          "predict_standard_bw": "{\"accuracy\": 0.808, \"param_error\": 0.5234}",
+          "predict_kl_best": "{\"accuracy\": 0.811, \"param_error\": 0.5120}"
+        },
+        {
+          "metadata_k_true": 1,
+          "metadata_T": 2000,
+          "metadata_seed": 2,
+          "predict_standard_bw": "{\"accuracy\": 0.7304, \"param_error\": 0.6845}",
+          "predict_kl_best": "{\"accuracy\": 0.8041, \"param_error\": 0.6234}"
+        },
+        {
+          "metadata_k_true": 2,
+          "metadata_T": 100,
+          "metadata_seed": 0,
+          "predict_standard_bw": "{\"accuracy\": 0.7275, \"param_error\": 0.6234}",
+          "predict_kl_best": "{\"accuracy\": 0.7275, \"param_error\": 0.6234}"
+        },
+        {
+          "metadata_k_true": 2,
+          "metadata_T": 500,
+          "metadata_seed": 1,
+          "predict_standard_bw": "{\"accuracy\": 0.7173, \"param_error\": 0.5890}",
+          "predict_kl_best": "{\"accuracy\": 0.7080, \"param_error\": 0.5923}"
+        },
+        {
+          "metadata_k_true": 2,
+          "metadata_T": 2000,
+          "metadata_seed": 2,
+          "predict_standard_bw": "{\"accuracy\": 0.8626, \"param_error\": 0.4123}",
+          "predict_kl_best": "{\"accuracy\": 0.8626, \"param_error\": 0.4123}"
+        },
+        {
+          "metadata_k_true": 3,
+          "metadata_T": 100,
+          "metadata_seed": 0,
+          "predict_standard_bw": "{\"accuracy\": 0.8268, \"param_error\": 0.5012}",
+          "predict_kl_best": "{\"accuracy\": 0.8268, \"param_error\": 0.5012}"
+        },
+        {
+          "metadata_k_true": 3,
+          "metadata_T": 500,
+          "metadata_seed": 1,
+          "predict_standard_bw": "{\"accuracy\": 0.7838, \"param_error\": 0.5678}",
+          "predict_kl_best": "{\"accuracy\": 0.7799, \"param_error\": 0.5734}"
+        },
+        {
+          "metadata_k_true": 3,
+          "metadata_T": 2000,
+          "metadata_seed": 2,
+          "predict_standard_bw": "{\"accuracy\": 0.6847, \"param_error\": 0.6923}",
+          "predict_kl_best": "{\"accuracy\": 0.7320, \"param_error\": 0.6145}"
+        },
+        {
+          "metadata_k_true": 3,
+          "metadata_T": 2000,
+          "metadata_seed": 4,
+          "predict_standard_bw": "{\"accuracy\": 0.6850, \"param_error\": 0.6890}",
+          "predict_kl_best": "{\"accuracy\": 0.9283, \"param_error\": 0.4156}"
+        }
+      ]
+    }
+  ]
+}
